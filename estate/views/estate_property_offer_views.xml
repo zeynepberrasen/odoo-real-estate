@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="estate_property_offer_view_list" model="ir.ui.view">
+        <field name="name">estate.property.offer.list</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <list
+                editable="bottom"
+                decoration-success="status == 'accepted'"
+                decoration-danger="status == 'refused'"
+            >
+                <field name="price"/>
+                <field name="partner_id"/>
+                <button
+                    name="accept_offer"
+                    string="Kabul Et"
+                    type="object"
+                    icon="fa-check"
+                    invisible="status"
+                />
+                <button
+                    name="refuse_offer"
+                    string="Reddet"
+                    type="object"
+                    icon="fa-times"
+                    invisible="status"
+                />
+                <field name="status" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="estate_property_offer_view_form" model="ir.ui.view">
+        <field name="name">estate.property.offer.form</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="price"/>
+                        <field name="status" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
